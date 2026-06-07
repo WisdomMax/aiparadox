@@ -102,6 +102,11 @@ python3 make_art.py apply
 * **Exhibition Archive Grid**: 마우스 호버 시 카드가 부드럽게 들리며 은은한 네온 조명(`glow-shadow`)이 흘러나오고 음소거로 루프 재생됩니다.
 * **Spotlight Theater Modal**: 카드를 클릭하면 관람실 전체가 암전(Blackout)되듯이 어두워지고 9:16 비디오가 중앙에 크게 확장 재생되며, **영상 사운드가 켜지고(Unmute)** 옆에 타이포그래피 형태로 도슨트의 예술 비평이 떠오르는 감각적 모달 극장 뷰어가 탑재되어 있습니다.
 
+### 🖼️ Virtual Art Museum Preview Screenshots
+| Virtual Art Museum Main Hall (전시실 전경) | Spotlight Theater Modal (상세 감상 극장) |
+| :---: | :---: |
+| ![Museum Main Hall](museum_preview_main.png) | ![Theater Modal](museum_preview_modal.png) |
+
 ---
 ### 💾 Cloudflare R2 권장 라이프사이클 규칙
 Buffer 예약 발행(최대 6일 후 발행)의 안정적인 영상 수집과 R2 버킷의 용량 절감을 위해, R2 버킷 설정에서 **"객체 수명 주기(Lifecycle)"를 설정하여 7일이 지난 비디오 파일들을 자동으로 만료 삭제**하는 설정을 추가할 것을 강력히 권장합니다.

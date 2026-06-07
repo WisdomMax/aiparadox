@@ -12,6 +12,10 @@
 *.jpeg
 *.gif
 
+# Allow preview screenshots for GitHub README
+!museum_preview_main.png
+!museum_preview_modal.png
+
 # Exclude Input & Output & Temp folders completely (but keep folders if empty)
 /input/*
 !/input/.gitkeep
