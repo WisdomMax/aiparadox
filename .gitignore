@@ -1,0 +1,29 @@
+# API Credentials & Config
+.env
+
+# Media Files (동영상 및 백업 미디어 제외)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Exclude Input & Output & Temp folders completely (but keep folders if empty)
+/input/*
+!/input/.gitkeep
+/output/*
+!/output/.gitkeep
+/temp_frames/*
+
+# Temporary Manifest
+art_manifest.json
+temp_text.txt
+
+# OS temp files
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/

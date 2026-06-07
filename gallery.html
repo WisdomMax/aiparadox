@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PARADOX - Virtual Art Museum</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050608;
+            --surface-color: rgba(255, 255, 255, 0.02);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --accent-glow: rgba(0, 242, 254, 0.15);
+            --accent-glow-strong: rgba(0, 242, 254, 0.4);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a5b5;
+            --neon-blue: #00f2fe;
+            --neon-purple: #4facfe;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-color); color: var(--text-primary); font-family: 'Inter', sans-serif; min-height: 100vh; padding: 0; overflow-x: hidden; }
+        
+        /* 스크롤바 디자인 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050608; }
+        ::-webkit-scrollbar-thumb { background: #1a1c23; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2d313f; }
+
+        /* 갤러리 메인 컨테이너 */
+        .museum-wrapper { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+
+        /* 럭셔리 전시관 헤더 */
+        header { text-align: center; margin-bottom: 60px; position: relative; }
+        header h1 { font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 600; letter-spacing: 12px; text-transform: uppercase; margin-bottom: 15px; background: linear-gradient(135deg, #fff 30%, #a0a5b5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header p { font-family: 'VT323', monospace; font-size: 1.5rem; color: var(--neon-blue); letter-spacing: 3px; text-shadow: 0 0 10px rgba(0, 242, 254, 0.3); }
+
+        /* 히어로 스포트라이트 관 (최신 전시관) */
+        .spotlight-hero { display: flex; background: linear-gradient(180deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.03) 100%); border: 1px solid var(--border-color); border-radius: 24px; padding: 40px; margin-bottom: 80px; gap: 40px; align-items: center; backdrop-filter: blur(20px); box-shadow: 0 30px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+        .spotlight-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%); pointer-events: none; }
+        
+        .hero-player { flex: 1.2; aspect-ratio: 16/9; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.6); position: relative; }
+        .hero-player video { width: 100%; height: 100%; object-fit: cover; }
+        
+        .hero-meta { flex: 1; display: flex; flex-direction: column; gap: 20px; z-index: 1; }
+        .hero-badge { font-family: 'VT323', monospace; font-size: 1.3rem; color: var(--neon-blue); letter-spacing: 2px; text-transform: uppercase; }
+        .hero-title { font-family: 'Cinzel', serif; font-size: 2.8rem; font-weight: 600; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .hero-desc { font-size: 1.15rem; line-height: 1.8; color: var(--text-secondary); font-weight: 300; border-left: 3px solid var(--neon-blue); padding-left: 20px; margin: 10px 0; }
+        .hero-brand { font-family: 'VT323', monospace; font-size: 1.4rem; color: var(--text-secondary); opacity: 0.6; }
+
+        /* 전시실 섹션 타이틀 */
+        .section-title { font-family: 'Cinzel', serif; font-size: 1.8rem; letter-spacing: 4px; margin-bottom: 30px; text-transform: uppercase; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .section-title span { font-size: 0.9rem; font-family: 'VT323', monospace; color: var(--neon-purple); letter-spacing: 2px; }
+
+        /* 아카이브 전시실 그리드 */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 40px; width: 100%; padding-bottom: 60px; }
+        
+        .card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; backdrop-filter: blur(10px); transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); cursor: pointer; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .card::after { content: ''; position: absolute; inset: 0; border-radius: 16px; border: 1px solid transparent; background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)) border-box; -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); -webkit-mask-composite: destination-out; mask-composite: exclude; opacity: 0; transition: opacity 0.5s ease; }
+        
+        .card:hover { transform: translateY(-12px); border-color: transparent; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-glow); }
+        .card:hover::after { opacity: 0.6; }
+        
+        .video-container { width: 100%; aspect-ratio: 9/16; background: #000000; position: relative; overflow: hidden; }
+        video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .card:hover video { transform: scale(1.04); }
+        
+        .play-hint { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.75); border: 1px solid rgba(255, 255, 255, 0.15); padding: 10px 20px; border-radius: 30px; font-size: 0.75rem; letter-spacing: 2px; font-weight: 500; pointer-events: none; opacity: 0.8; transition: all 0.3s ease; backdrop-filter: blur(5px); }
+        .card:hover .play-hint { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+        
+        .info { padding: 24px; text-align: center; font-family: 'VT323', monospace; background: rgba(0, 0, 0, 0.4); border-top: 1px solid var(--border-color); position: relative; z-index: 1; }
+        .info .num { font-size: 1.5rem; color: var(--neon-blue); margin-bottom: 6px; text-shadow: 0 0 10px rgba(0, 242, 254, 0.2); }
+        .info .title { font-size: 1.35rem; color: var(--text-primary); margin-bottom: 8px; font-weight: 400; }
+        .info .brand { font-size: 1rem; color: var(--text-secondary); letter-spacing: 1.5px; opacity: 0.6; }
+
+        /* 푸터 */
+        footer { text-align: center; padding: 60px 0 20px 0; border-top: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 1.5px; opacity: 0.4; }
+
+        /* ======================================================== */
+        /* 스포트라이트 모달 뷰어 (Virtual Spotlight Room) */
+        /* ======================================================== */
+        .spotlight-modal { position: fixed; inset: 0; z-index: 1000; background: rgba(3, 4, 6, 0.98); backdrop-filter: blur(30px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); padding: 40px; }
+        .spotlight-modal.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-content { display: flex; max-width: 1100px; width: 100%; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 28px; overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,0.8), 0 0 80px rgba(0, 242, 254, 0.08); transform: scale(0.95); transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); position: relative; }
+        .spotlight-modal.active .modal-content { transform: scale(1); }
+        
+        .modal-player-side { flex: 1; aspect-ratio: 9/16; background: #000; max-height: 80vh; overflow: hidden; display: flex; align-items: center; }
+        .modal-player-side video { width: 100%; height: 100%; object-fit: cover; }
+        
+        .modal-info-side { flex: 1.2; padding: 60px; display: flex; flex-direction: column; justify-content: center; gap: 30px; position: relative; }
+        .modal-info-side::before { content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 100%; background: radial-gradient(circle at 80% 20%, rgba(79, 172, 254, 0.08) 0%, transparent 60%); pointer-events: none; }
+        
+        .modal-close { position: absolute; top: 30px; right: 30px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); width: 48px; height: 48px; border-radius: 50%; color: white; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; z-index: 10; }
+        .modal-close:hover { background: rgba(255,255,255,0.1); border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 242, 254, 0.3); transform: rotate(90deg); }
+        
+        .modal-num { font-family: 'VT323', monospace; font-size: 1.6rem; color: var(--neon-blue); letter-spacing: 2px; }
+        .modal-title { font-family: 'Cinzel', serif; font-size: 3.2rem; font-weight: 600; line-height: 1.2; color: #ffffff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .modal-desc { font-size: 1.25rem; line-height: 1.9; color: var(--text-secondary); font-weight: 300; border-left: 4px solid var(--neon-blue); padding-left: 24px; margin: 10px 0; font-style: italic; }
+        .modal-brand { font-family: 'VT323', monospace; font-size: 1.5rem; color: var(--text-secondary); opacity: 0.5; }
+        
+        @media (max-width: 900px) {
+            .spotlight-hero { flex-direction: column; padding: 20px; }
+            .modal-content { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+            .modal-player-side { max-height: 50vh; }
+            .modal-info-side { padding: 30px; }
+            .modal-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="museum-wrapper">
+        <header>
+            <h1>AI PARADOX</h1>
+            <p>VIRTUAL ART MUSEUM</p>
+        </header>
+        
+        <!-- 히어로 스포트라이트 관 -->
+        <div class="section-title">
+            SPOTLIGHT EXHIBITION <span>NEW ARRIVAL</span>
+        </div>
+        <div class="spotlight-hero">
+            <div class="hero-player">
+                <video src="output/Art_006_A_Summer_Afternoon_of_Absurdity.mp4" loop autoplay muted playsinline></video>
+            </div>
+            <div class="hero-meta">
+                <div class="hero-badge">No. 006 Spotlight</div>
+                <h2 class="hero-title">A Summer Afternoon of Absurdity</h2>
+                <p class="hero-desc">"A melting vision of nostalgic warmth combined with impossible physics, freezing a moment of delightful chaos under the eternal artificial sun."</p>
+                <div class="hero-brand">Exhibited by AI PARADOX</div>
+            </div>
+        </div>
+        
+        <!-- 아카이브 전시실 목록 -->
+        <div class="section-title">
+            ARCHIVE HALL <span>ALL ARTWORKS</span>
+        </div>
+        <div class="gallery-grid">
+            
+    <div class="card" data-num="001" data-title="Surreal Solitude" data-desc="A quiet contemplation of the empty spaces where time stands still, exploring the delicate boundary between isolation and infinite freedom." data-src="output/Art_001_Surreal_Solitude.mp4" onclick="openSpotlight(this)" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause(); this.querySelector('video').currentTime = 0;">
+        <div class="video-container">
+            <video src="output/Art_001_Surreal_Solitude.mp4" loop muted playsinline></video>
+            <div class="play-hint">HOVER TO PLAY</div>
+        </div>
+        <div class="info">
+            <div class="num">[001]</div>
+            <div class="title">"Surreal Solitude"</div>
+            <div class="brand">AI PARADOX</div>
+        </div>
+    </div>
+    
+    <div class="card" data-num="002" data-title="The Sleepwalker's Broadcast" data-desc="Capturing the hazy static of midnight dreams broadcasted to an audience of none, where reality and subconsciousness blur into a single frequency." data-src="output/Art_002_The_Sleepwalkers_Broadcast.mp4" onclick="openSpotlight(this)" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause(); this.querySelector('video').currentTime = 0;">
+        <div class="video-container">
+            <video src="output/Art_002_The_Sleepwalkers_Broadcast.mp4" loop muted playsinline></video>
+            <div class="play-hint">HOVER TO PLAY</div>
+        </div>
+        <div class="info">
+            <div class="num">[002]</div>
+            <div class="title">"The Sleepwalker's Broadcast"</div>
+            <div class="brand">AI PARADOX</div>
+        </div>
+    </div>
+    
+    <div class="card" data-num="003" data-title="The Tea Party in Nowhere" data-desc="An absurd gathering suspended in gravity-free space, inviting viewers to share a cup of paradox with the whispers of the void." data-src="output/Art_003_The_Tea_Party_in_Nowhere.mp4" onclick="openSpotlight(this)" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause(); this.querySelector('video').currentTime = 0;">
+        <div class="video-container">
+            <video src="output/Art_003_The_Tea_Party_in_Nowhere.mp4" loop muted playsinline></video>
+            <div class="play-hint">HOVER TO PLAY</div>
+        </div>
+        <div class="info">
+            <div class="num">[003]</div>
+            <div class="title">"The Tea Party in Nowhere"</div>
+            <div class="brand">AI PARADOX</div>
+        </div>
+    </div>
+    
+    <div class="card" data-num="004" data-title="Chronicles of the Sky Whale" data-desc="A majestic journey of a celestial leviathan swimming through oceans of clouds, reminding us of the ancient dreams forgotten by the earth." data-src="output/Art_004_Chronicles_of_the_Sky_Whale.mp4" onclick="openSpotlight(this)" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause(); this.querySelector('video').currentTime = 0;">
+        <div class="video-container">
+            <video src="output/Art_004_Chronicles_of_the_Sky_Whale.mp4" loop muted playsinline></video>
+            <div class="play-hint">HOVER TO PLAY</div>
+        </div>
+        <div class="info">
+            <div class="num">[004]</div>
+            <div class="title">"Chronicles of the Sky Whale"</div>
+            <div class="brand">AI PARADOX</div>
+        </div>
+    </div>
+    
+    <div class="card" data-num="005" data-title="Next Stop: Who Knows" data-desc="The endless transition of a passenger waiting at a station that exists only in imagination, where the journey itself becomes the final destination." data-src="output/Art_005_Next_Stop_Who_Knows.mp4" onclick="openSpotlight(this)" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause(); this.querySelector('video').currentTime = 0;">
+        <div class="video-container">
+            <video src="output/Art_005_Next_Stop_Who_Knows.mp4" loop muted playsinline></video>
+            <div class="play-hint">HOVER TO PLAY</div>
+        </div>
+        <div class="info">
+            <div class="num">[005]</div>
+            <div class="title">"Next Stop: Who Knows"</div>
+            <div class="brand">AI PARADOX</div>
+        </div>
+    </div>
+    
+    <div class="card" data-num="006" data-title="A Summer Afternoon of Absurdity" data-desc="A melting vision of nostalgic warmth combined with impossible physics, freezing a moment of delightful chaos under the eternal artificial sun." data-src="output/Art_006_A_Summer_Afternoon_of_Absurdity.mp4" onclick="openSpotlight(this)" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause(); this.querySelector('video').currentTime = 0;">
+        <div class="video-container">
+            <video src="output/Art_006_A_Summer_Afternoon_of_Absurdity.mp4" loop muted playsinline></video>
+            <div class="play-hint">HOVER TO PLAY</div>
+        </div>
+        <div class="info">
+            <div class="num">[006]</div>
+            <div class="title">"A Summer Afternoon of Absurdity"</div>
+            <div class="brand">AI PARADOX</div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <footer>
+            &copy; 2026 AI PARADOX Virtual Exhibition. Created & Curated by Artificial Intelligence.
+        </footer>
+    </div>
+
+    <!-- 스포트라이트 모달 극장 뷰어 -->
+    <div id="spotlightModal" class="spotlight-modal" onclick="closeSpotlightOnOverlay(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSpotlight()">&times;</button>
+            <div class="modal-player-side">
+                <video id="modalVideo" loop playsinline></video>
+            </div>
+            <div class="modal-info-side">
+                <div id="modalNum" class="modal-num"></div>
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <p id="modalDesc" class="modal-desc"></p>
+                <div class="modal-brand">Curated by AI PARADOX</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('spotlightModal');
+        const modalVideo = document.getElementById('modalVideo');
+        const modalNum = document.getElementById('modalNum');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+
+        function openSpotlight(card) {
+            const num = card.getAttribute('data-num');
+            const title = card.getAttribute('data-title');
+            const desc = card.getAttribute('data-desc');
+            const src = card.getAttribute('data-src');
+
+            modalNum.innerText = `[No. ${num}]`;
+            modalTitle.innerText = title;
+            modalDesc.innerText = `"${desc}"`;
+            modalVideo.src = src;
+            
+            // 모달 안에서 상세 관람할 때는 음소거를 해제하여 오디오 재생
+            modalVideo.muted = false;
+
+            modal.classList.add('active');
+            modalVideo.play().catch(err => console.log("Play failed: ", err));
+        }
+
+        function closeSpotlight() {
+            modal.classList.remove('active');
+            modalVideo.pause();
+            modalVideo.src = "";
+            modalVideo.muted = true; // 안전하게 음소거 원복
+        }
+
+        function closeSpotlightOnOverlay(event) {
+            if (event.target === modal) {
+                closeSpotlight();
+            }
+        }
+    </script>
+</body>
+</html>
